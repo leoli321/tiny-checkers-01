@@ -1,4 +1,4 @@
-import json,os,sys,urllib.request
+import json,os,urllib.request
 U=os.environ["MAKEFUN_ENV_URL"]or exit()
 ST=[-1]*512
 for i in range(32):
@@ -84,7 +84,7 @@ def nm(b,w,k,side,q,bud,tt,hist,N,dep,al,be):
    if not m[2]or m[3]:hist[(side,m[0],m[1])]=hist.get((side,m[0],m[1]),0)+dep*dep
    tt[key]=best,dep,bm,1
    break
- tt[key]=best,dep,bm,al>=be*2
+ else:tt[key]=best,dep,bm,2*(best<al)
  return best
 def think(b,w,k,side,q,bud):
  mvs=gen(b,w,k,side)or[None]
